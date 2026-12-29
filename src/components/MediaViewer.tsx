@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { MediaItem } from '../data/media';
+import { mediaLabel, type MediaItem } from '../data/media';
 
 interface Props {
   items: MediaItem[];
@@ -8,7 +8,7 @@ interface Props {
   onIndex: (index: number) => void;
 }
 
-/** Full-screen editorial viewer: swipe, keyboard, captions. */
+/** Full-screen editorial viewer for photographs and films: swipe, keyboard, captions. */
 export default function MediaViewer({ items, index, onClose, onIndex }: Props) {
   const startX = useRef<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -27,6 +27,8 @@ export default function MediaViewer({ items, index, onClose, onIndex }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      // A focused film uses the arrow keys to seek.
+      if (e.target instanceof HTMLVideoElement) return;
       if (e.key === 'ArrowRight') go(1);
       if (e.key === 'ArrowLeft') go(-1);
     };
@@ -48,8 +50,10 @@ export default function MediaViewer({ items, index, onClose, onIndex }: Props) {
       className="viewer"
       role="dialog"
       aria-modal="true"
-      aria-label={`${item.caption} — plate ${index + 1} of ${items.length}`}
+      aria-label={`${item.caption} — ${index + 1} of ${items.length}`}
       onPointerDown={(e) => {
+        // Dragging a film's own controls must not turn the page.
+        if (e.target instanceof HTMLVideoElement) return;
         startX.current = e.clientX;
       }}
       onPointerUp={(e) => {
@@ -69,26 +73,43 @@ export default function MediaViewer({ items, index, onClose, onIndex }: Props) {
       </div>
 
       <div className="viewer__stage">
-        {!loaded && <div className="viewer__loading">Loading plate</div>}
-        <img
-          key={item.id}
-          className={`viewer__image ${loaded ? 'is-loaded' : ''}`}
-          src={item.src}
-          alt={item.alt}
-          onLoad={() => setLoaded(true)}
-          draggable={false}
-        />
+        {item.kind === 'film' ? (
+          <video
+            key={item.id}
+            className="viewer__image viewer__film is-loaded"
+            src={item.src}
+            poster={item.poster}
+            width={item.width}
+            height={item.height}
+            aria-label={item.alt}
+            controls
+            autoPlay
+            playsInline
+          />
+        ) : (
+          <>
+            {!loaded && <div className="viewer__loading">Loading plate</div>}
+            <img
+              key={item.id}
+              className={`viewer__image ${loaded ? 'is-loaded' : ''}`}
+              src={item.src}
+              alt={item.alt}
+              onLoad={() => setLoaded(true)}
+              draggable={false}
+            />
+          </>
+        )}
       </div>
 
       <div className="viewer__bar">
-        <button type="button" className="viewer__nav" onClick={() => go(-1)} aria-label="Previous plate">
+        <button type="button" className="viewer__nav" onClick={() => go(-1)} aria-label="Previous">
           ←
         </button>
         <div className="viewer__caption">
-          <span className="eyebrow">Plate {item.id.slice(-2)}</span>
+          <span className="eyebrow">{mediaLabel(item)}</span>
           <p>{item.caption}</p>
         </div>
-        <button type="button" className="viewer__nav" onClick={() => go(1)} aria-label="Next plate">
+        <button type="button" className="viewer__nav" onClick={() => go(1)} aria-label="Next">
           →
         </button>
       </div>

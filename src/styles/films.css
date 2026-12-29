@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Films and the extra archive rooms
+   ========================================================================== */
+
+.film-play {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(242, 245, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(7, 11, 22, 0.58);
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.film-play::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--ink);
+}
+
+button:hover > .film-play,
+button:hover .film-play {
+  border-color: var(--gold);
+  background: rgba(7, 11, 22, 0.78);
+}
+
+/* Keep the caption as wide as the film it describes. */
+.chapter__plate:has(.inline-film) {
+  max-width: 320px;
+}
+
+.inline-film {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: #0a1120;
+}
+
+.inline-film button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.inline-film img,
+.inline-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.viewer__film {
+  height: calc(100svh - 230px);
+  background: #000;
+}
+
+/* ---------------- archive rooms ---------------- */
+
+.archive-room {
+  padding: clamp(48px, 9vw, 110px) 0 clamp(20px, 4vw, 40px);
+}
+
+.archive-room__head {
+  max-width: 560px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+
+.archive-room__title {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+.evening-grid,
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+}
+
+.evening-grid .plate__frame img {
+  aspect-ratio: 3 / 4;
+}
+
+.evening-grid .plate--wide {
+  grid-column: span 2;
+}
+
+.evening-grid .plate--wide .plate__frame img {
+  aspect-ratio: 1080 / 833;
+}
+
+.film-grid .plate__frame img {
+  aspect-ratio: 9 / 16;
+  object-position: 50% 50%;
+}
+
+.evening-grid .plate__meta,
+.film-grid .plate__meta {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.evening-grid .plate__caption,
+.film-grid .plate__caption {
+  text-align: left;
+}
+
+/* ---------------- finale film ---------------- */
+
+.finale-film {
+  display: grid;
+  gap: 32px;
+  justify-items: center;
+  padding: clamp(56px, 10vw, 110px) 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.finale-film__copy {
+  justify-self: start;
+  max-width: 440px;
+}
+
+.finale-film__title {
+  margin: 12px 0 14px;
+  font-size: clamp(2.6rem, 9vw, 5rem);
+}
+
+@media (min-width: 860px) {
+  .evening-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 34px 20px;
+  }
+
+  /* Two columns plus the gap, at the same height as its portrait neighbours. */
+  .evening-grid .plate--wide .plate__frame img {
+    aspect-ratio: 1.57;
+  }
+
+  .film-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px clamp(24px, 4vw, 56px);
+  }
+
+  .film-grid .plate:nth-child(3n + 2) {
+    margin-top: 64px;
+  }
+
+  .finale-film {
+    grid-template-columns: 1fr 320px;
+    align-items: center;
+  }
+}

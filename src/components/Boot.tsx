@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { PHOTOS } from '../data/media';
+import { MEDIA_ASSIGNMENT, media } from '../data/media';
+
+/** Only the first world is preloaded; later photographs load as they are reached. */
+const FIRST_PLATES = MEDIA_ASSIGNMENT.memory.map(media).filter((m) => m.kind !== 'film');
 
 interface Props {
   onDone: () => void;
@@ -7,7 +10,7 @@ interface Props {
 
 const STEPS = ['Aligning starfield', 'Calibrating portals', 'Loading memory plates', 'Universe ready'];
 
-/** Cinematic loading transition. Real work: fonts + every photograph preloaded. */
+/** Cinematic loading transition. Real work: fonts + the first world's photographs preloaded. */
 export default function Boot({ onDone }: Props) {
   const [loaded, setLoaded] = useState(0);
   const [leaving, setLeaving] = useState(false);
@@ -16,7 +19,7 @@ export default function Boot({ onDone }: Props) {
   useEffect(() => {
     let cancelled = false;
     let count = 0;
-    const total = PHOTOS.length + 1;
+    const total = FIRST_PLATES.length + 1;
 
     const bump = () => {
       count += 1;
@@ -25,7 +28,7 @@ export default function Boot({ onDone }: Props) {
 
     document.fonts?.ready.then(bump).catch(bump);
 
-    PHOTOS.forEach((p) => {
+    FIRST_PLATES.forEach((p) => {
       const img = new Image();
       img.onload = bump;
       img.onerror = bump;

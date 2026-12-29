@@ -4,11 +4,14 @@ A cinematic, fully interactive 3D birthday experience for **Syed Ali Musa Naqvi*
 Birthday: **28 January 2027**.
 
 Six worlds, one friendship. Real Three.js geometry (no flat cards pretending to be 3D), sequential
-unlocking, and every photograph used exactly once.
+unlocking, and every photograph and film used exactly once.
 
 ---
 
 ## Quick start
+
+In the ZIP package, `dist/` is the ready-built site: upload its contents to any static host.
+To work on the source instead:
 
 ```bash
 npm install
@@ -34,11 +37,12 @@ src/
   App.tsx                   screen routing + progress + toasts
   main.tsx                  mount + stylesheet imports
   components/
-    Boot.tsx                cinematic loading transition (preloads fonts + photos)
+    Boot.tsx                cinematic loading transition (preloads fonts + first photos)
     Opening.tsx             opening screen with countdown to 28 Jan 2027
     UniverseView.tsx        the 3D portal universe UI (labels, rail, world panel)
     WorldShell.tsx          shared world chrome + completion/unlock block
-    MediaViewer.tsx         full-screen photograph viewer (swipe, keyboard)
+    MediaViewer.tsx         full-screen photo and film viewer (swipe, keyboard)
+    InlineFilm.tsx          tap-to-play film inside a page
     Sparks.tsx              light celebration particles for the finale
     worlds/                 Memory, Archive, Matrix, Future, Mission, Reveal
     missions/               the four mission interactions
@@ -51,7 +55,7 @@ src/
   state/                    progression (localStorage) + hash routing
   styles/                   design system and per-world styling
 public/
-  media/                    5 selected photographs + 20px blur placeholders
+  media/                    17 photographs, 8 films (video/), 22px blur placeholders
   fonts/                    self-hosted Cormorant Garamond + Inter (latin subsets)
 archive/
   original-birthday-site.html   the supplied previous site, preserved untouched
@@ -65,7 +69,7 @@ MEDIA-INVENTORY.md           selection, assignment and duplicate report
 | # | World | What it is | Completion requirement |
 |---|-------|-----------|------------------------|
 | 01 | MEMORY | Six cinematic chapters of the friendship, each hiding a line from the original letter | Open all six seals |
-| 02 | ARCHIVE | Asymmetric editorial gallery with a full-screen viewer | Open all three plates |
+| 02 | ARCHIVE | Three rooms: plates, The Golden Evening, and six films with sound | Open any six items |
 | 03 | MATRIX | Five shards drifting in real 3D — raycast to discover each echo | Find all five |
 | 04 | FUTURE | Two letters, one act at a time | Read and confirm both |
 | 05 | MISSION | Four mission-control interactions from the friendship's history | Complete all four |
@@ -103,14 +107,14 @@ render loops pause when the tab is hidden, every geometry/material/texture is di
 
 ## Media rules
 
-- Every displayed photograph has a **unique source file** and appears in exactly one world.
+- Every displayed photograph and film has a **unique source file** and appears in exactly one world.
 - `src/data/media.ts` holds the inventory; `assertUniqueMedia()` runs in development and logs any
   double assignment or unassigned file.
 - Original filenames and the original site are preserved in `archive/`. See `MEDIA-INVENTORY.md`
-  for the full selection, the ignored duplicates and the (empty) video inventory.
+  for the full selection, the ignored duplicates and the film inventory.
 
-No photograph is used as a background and then again in a gallery. No video files were supplied with
-the project, so no video element exists anywhere in the experience.
+No photograph is used as a background and then again in a gallery. Films download only when played;
+until then only a still frame is shown.
 
 ---
 
@@ -165,9 +169,10 @@ applies and nothing else changes.
 
 ## Notes / limitations
 
-- The supplied archive contained **five unique photographs and no video files**. The ZIPs of extra
-  photographs and videos described in the brief were not part of this repository, so nothing beyond
-  the archive's own media is used, and nothing was invented.
+- Media came in two deliveries: five photographs inside the original site, then 13 photographs and
+  8 films. One of the 13 was a wider copy of a photograph already in use, so it is not shown twice.
+- The films carry the music that was edited into them. If the site is shared publicly, that music
+  belongs to its artists.
 - The previous project contained no second "future message" and no full-length birthday wishes, so
   one companion future letter and five new wishes were written for this build. The original letter,
   its Roman Urdu lines and the original short wishes are preserved verbatim. Details are in

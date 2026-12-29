@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CHAPTERS, MEMORY_CLOSING, type Chapter } from '../../data/story';
-import { photo } from '../../data/media';
+import { media, mediaLabel } from '../../data/media';
+import InlineFilm from '../InlineFilm';
 import { useInView } from '../../hooks/useInView';
 import { WorldFinish, WorldShell } from '../WorldShell';
 import { worldById } from '../../data/worlds';
@@ -23,7 +24,7 @@ function ChapterBlock({
   onOpen: () => void;
 }) {
   const { ref, inView } = useInView<HTMLElement>(0.12);
-  const plate = chapter.photoId ? photo(chapter.photoId) : null;
+  const plate = chapter.mediaId ? media(chapter.mediaId) : null;
 
   return (
     <article ref={ref} className={`chapter ${inView ? 'is-in' : ''} ${opened ? 'is-open' : ''}`}>
@@ -44,18 +45,22 @@ function ChapterBlock({
 
         {plate && (
           <figure className="chapter__plate">
-            <img
-              src={plate.src}
-              alt={plate.alt}
-              width={plate.width}
-              height={plate.height}
-              loading="lazy"
-              decoding="async"
-              style={{ backgroundImage: `url(${plate.blur})`, backgroundSize: 'cover' }}
-            />
+            {plate.kind === 'film' ? (
+              <InlineFilm item={plate} />
+            ) : (
+              <img
+                src={plate.src}
+                alt={plate.alt}
+                width={plate.width}
+                height={plate.height}
+                loading="lazy"
+                decoding="async"
+                style={{ backgroundImage: `url(${plate.blur})`, backgroundSize: 'cover' }}
+              />
+            )}
             <figcaption>
-              <span className="num">Plate {plate.id.slice(-2)}</span>
-              <span>{chapter.photoCaption ?? plate.caption}</span>
+              <span className="num">{mediaLabel(plate)}</span>
+              <span>{chapter.mediaCaption ?? plate.caption}</span>
             </figcaption>
           </figure>
         )}
@@ -132,7 +137,7 @@ export default function MemoryWorld({ done, onSealWorld, onExit, onNext }: Props
         requirement="Open all six seals to complete this world"
         summary={
           met
-            ? 'You have read the whole story. Sealing this world opens the ARCHIVE — the photographs that survived.'
+            ? 'You have read the whole story. Sealing this world opens the ARCHIVE — the photographs and the films.'
             : 'Each chapter hides one line from the original letter. Open all six to complete World 01.'
         }
         onSeal={onSealWorld}

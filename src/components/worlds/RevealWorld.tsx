@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { COMPLETE_MESSAGE, FIRST_EDITION_WISHES, WISHES } from '../../data/wishes';
 import { WorldFinish, WorldShell } from '../WorldShell';
 import Sparks from '../Sparks';
+import InlineFilm from '../InlineFilm';
+import { media, mediaLabel } from '../../data/media';
 import { worldById } from '../../data/worlds';
 import type { WorldId } from '../../data/types';
 
@@ -11,6 +13,8 @@ interface Props {
   onExit: () => void;
   onNext: (id: WorldId) => void;
 }
+
+const FINALE_FILM = media('film-07');
 
 export default function RevealWorld({ done, onSealWorld, onExit, onNext }: Props) {
   const world = worldById('reveal');
@@ -120,6 +124,17 @@ export default function RevealWorld({ done, onSealWorld, onExit, onNext }: Props
             <span key={line}>{line}</span>
           ))}
         </div>
+      </section>
+
+      <section className="finale-film" aria-label={FINALE_FILM.caption}>
+        <div className="finale-film__copy">
+          <p className="eyebrow">{mediaLabel(FINALE_FILM)} · Kept for last</p>
+          <h2 className="display finale-film__title">{FINALE_FILM.caption}</h2>
+          <p className="body-copy">
+            Every other film is in the archive. This one belongs at the end, after the letter.
+          </p>
+        </div>
+        <InlineFilm item={FINALE_FILM} />
       </section>
 
       <section className="first-edition">

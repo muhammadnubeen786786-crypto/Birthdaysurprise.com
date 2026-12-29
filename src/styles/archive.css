@@ -112,16 +112,6 @@
   text-align: right;
 }
 
-.archive-note {
-  max-width: 620px;
-  padding: clamp(36px, 6vw, 64px) 0;
-  border-top: 1px solid var(--line-soft);
-}
-
-.archive-note .body-copy {
-  margin-top: 12px;
-}
-
 /* ---------------- viewer ---------------- */
 
 .viewer {

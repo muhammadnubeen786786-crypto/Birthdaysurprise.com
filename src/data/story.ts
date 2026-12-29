@@ -16,8 +16,8 @@ export interface Chapter {
     text: string;
     source: string;
   };
-  photoId?: string;
-  photoCaption?: string;
+  mediaId?: string;
+  mediaCaption?: string;
 }
 
 export const CHAPTERS: Chapter[] = [
@@ -34,8 +34,8 @@ export const CHAPTERS: Chapter[] = [
       text: 'Tum mere liye ek chhote bhai ki tarah ho.',
       source: 'From the letter, written years later',
     },
-    photoId: 'musa-01',
-    photoCaption: 'The one this whole universe is for',
+    mediaId: 'musa-01',
+    mediaCaption: 'The one this whole universe is for',
   },
   {
     numeral: 'II',
@@ -50,6 +50,7 @@ export const CHAPTERS: Chapter[] = [
       text: 'jab hum ghanton tak baat karte thay, apni chhoti se chhoti baat share karte thay',
       source: 'From the letter',
     },
+    mediaId: 'musa-06',
   },
   {
     numeral: 'III',
@@ -64,8 +65,8 @@ export const CHAPTERS: Chapter[] = [
       text: 'Hamari dosti ke woh pal mere liye sirf normal memories nahi hain.',
       source: 'From the letter',
     },
-    photoId: 'musa-02',
-    photoCaption: 'Just being himself',
+    mediaId: 'musa-02',
+    mediaCaption: 'Just being himself',
   },
   {
     numeral: 'IV',
@@ -80,6 +81,7 @@ export const CHAPTERS: Chapter[] = [
       text: 'kabhi hamari baat kisi chhoti si baat par larai tak pohanch gayi',
       source: 'From the letter',
     },
+    mediaId: 'musa-08',
   },
   {
     numeral: 'V',
@@ -94,6 +96,7 @@ export const CHAPTERS: Chapter[] = [
       text: 'kabhi baat itni barh gayi ke hum ek doosre se door ho gaye',
       source: 'From the letter',
     },
+    mediaId: 'film-06',
   },
   {
     numeral: 'VI',
@@ -108,6 +111,7 @@ export const CHAPTERS: Chapter[] = [
       text: 'Mere dil mein tumhari importance kabhi kam nahi hui.',
       source: 'From the letter',
     },
+    mediaId: 'musa-07',
   },
 ];
 

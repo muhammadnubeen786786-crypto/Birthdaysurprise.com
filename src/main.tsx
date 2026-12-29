@@ -6,6 +6,7 @@ import './styles/universe.css';
 import './styles/worlds.css';
 import './styles/archive.css';
 import './styles/reveal.css';
+import './styles/films.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element missing');

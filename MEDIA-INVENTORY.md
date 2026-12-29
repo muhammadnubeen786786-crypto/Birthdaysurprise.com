@@ -1,11 +1,11 @@
 # MEDIA INVENTORY — THE MUSA UNIVERSE
 
-Source of all media: the supplied previous project, preserved at
-`archive/original-birthday-site.html` (12 embedded JPEG payloads, 2.9 MB).
+Two deliveries: the previous project, preserved at `archive/original-birthday-site.html`
+(12 embedded JPEG payloads), and a later set of 13 photographs and 8 films.
 
 ---
 
-## Selected photographs (5)
+## First delivery: photographs (5)
 
 | ID | File | Original payload | Dimensions | Used in | Caption |
 |----|------|------------------|-----------|---------|---------|
@@ -23,6 +23,45 @@ with a 22 px blur placeholder in `public/media/blur/`.
 
 **Unique-use verification:** `src/data/media.ts` → `MEDIA_ASSIGNMENT`, checked on every dev boot by
 `assertUniqueMedia()`. It fails loudly if any photograph is assigned twice or left unassigned.
+
+---
+
+## Second delivery: photographs (12 used of 13)
+
+| ID | File | Supplied as | Dimensions | Used in | Caption |
+|----|------|-------------|-----------|---------|---------|
+| musa-06 | `public/media/musa-06.jpg` | WhatsApp Image 2026-12-28 at 9.45.33 AM (1).jpeg | 1080 × 1320 | World 01, chapter II | One message, and the evening rearranged itself |
+| musa-07 | `public/media/musa-07.jpg` | WhatsApp Image 2026-12-28 at 9.45.33 AM (2).jpeg | 1080 × 1358 | World 01, chapter VI | That smile, back in range |
+| musa-08 | `public/media/musa-08.jpg` | WhatsApp Image 2026-12-28 at 9.45.33 AM.jpeg | 1080 × 1440 | World 01, chapter IV | The look that ends an argument |
+| musa-09 | `public/media/musa-09.jpg` | WhatsApp Image 2026-12-28 at 9.45.34 AM (1).jpeg | 1080 × 1440 | World 02, The Golden Evening | Looking past the lens |
+| musa-10 | `public/media/musa-10.jpg` | WhatsApp Image 2026-12-28 at 9.45.34 AM (2).jpeg | 1080 × 1440 | World 02, The Golden Evening | Standing tall |
+| musa-11 | `public/media/musa-11.jpg` | WhatsApp Image 2026-12-28 at 9.45.34 AM.jpeg | 1080 × 833 | World 02, The Golden Evening | Centre stage |
+| musa-12 | `public/media/musa-12.jpg` | WhatsApp Image 2026-12-28 at 9.45.35 AM (1).jpeg | 1080 × 1440 | World 02, The Golden Evening | Completely at ease |
+| musa-13 | `public/media/musa-13.jpg` | WhatsApp Image 2026-12-28 at 9.45.35 AM (2).jpeg | 1080 × 1440 | World 02, The Golden Evening | Violet light |
+| musa-14 | `public/media/musa-14.jpg` | WhatsApp Image 2026-12-28 at 9.45.35 AM.jpeg | 1080 × 1440 | World 02, The Golden Evening | Warm light |
+| musa-15 | `public/media/musa-15.jpg` | WhatsApp Image 2026-12-28 at 9.45.36 AM (1).jpeg | 1080 × 1440 | World 02, The Golden Evening | Almost a smile |
+| musa-16 | `public/media/musa-16.jpg` | WhatsApp Image 2026-12-28 at 9.45.36 AM (2).jpeg | 1080 × 1440 | World 02, The Golden Evening | Under the flowers |
+| musa-17 | `public/media/musa-17.jpg` | WhatsApp Image 2026-12-28 at 9.45.36 AM.jpeg | 1080 × 1440 | World 02, The Golden Evening | The full picture |
+
+These files are stored exactly as supplied. Captions were written for this build.
+
+---
+
+## Second delivery: films (8)
+
+| ID | File | Supplied as | Dimensions | Used in | Caption |
+|----|------|-------------|-----------|---------|---------|
+| film-01 | `public/media/video/film-01.mp4` | 1.mp4 | 576 × 1024 | World 02, Moving Plates | Yellow shirt, quiet street |
+| film-02 | `public/media/video/film-02.mp4` | 2.mp4 | 478 × 850 | World 02, Moving Plates | Between the lyrics |
+| film-03 | `public/media/video/film-03.mp4` | 3.mp4 | 576 × 1024 | World 02, Moving Plates | Crowned, obviously |
+| film-04 | `public/media/video/film-04.mp4` | 13.mp4 | 480 × 848 | World 02, Moving Plates | Mirror takes |
+| film-05 | `public/media/video/film-05.mp4` | 20.mp4 | 576 × 1024 | World 02, Moving Plates | Earbuds in, world out |
+| film-06 | `public/media/video/film-06.mp4` | 21.mp4 | 576 × 1024 | World 01, chapter V | The quiet part |
+| film-07 | `public/media/video/film-07.mp4` | 22.mp4 | 576 × 768 | World 06, after the letter | Jigri yaar |
+| film-08 | `public/media/video/film-08.mp4` | 23.mp4 | 720 × 1280 | World 02, Moving Plates | Stripes and a full moon |
+
+The picture is untouched. Only the sound level was adjusted, because the films ranged from very loud
+to nearly silent, and the files were arranged to start playing sooner on the web.
 
 ---
 
@@ -54,25 +93,10 @@ No image was copied under a second filename to create artificial variety.
 
 | Item | Reason |
 |------|--------|
+| `2.jpeg` (second delivery) | a wider copy of the photograph already used as `musa-04` |
 | 7 byte-identical JPEG payloads | duplicates of `musa-01`; the rule is one photograph, one placement |
-| No other images | the archive contained nothing else |
 
-No photograph was rejected for quality: the five unique files are the only originals available, and
-all five are used.
-
----
-
-## Videos
-
-**None supplied.** The brief referenced a separate video ZIP, but no video file exists in this
-repository or in the previous project. Consequently:
-
-- no `<video>` element, player, thumbnail or autoplay behaviour exists in the experience;
-- nothing was invented, downloaded or substituted;
-- the archive world is presented as a photograph collection, not as a broken gallery.
-
-If videos are added later, drop the files into `public/media/video/`, add them to the `VIDEOS` array
-in `src/data/media.ts`, and assign each one to a single world in `MEDIA_ASSIGNMENT`.
+No photograph was rejected for quality.
 
 ---
 
@@ -90,6 +114,7 @@ in `src/data/media.ts`, and assign each one to a single world in `MEDIA_ASSIGNME
 | Future message II ("The Quiet One") | written for this build — the previous project contained no second message |
 | Five full-length wishes | written for this build — the previous project only had one-line wishes |
 | Complete birthday message | written for this build from the supplied facts; it does not replace or summarise the originals |
-| Photograph captions | previous project, preserved verbatim |
+| Captions, musa-01 to musa-05 | previous project, preserved verbatim |
+| Captions, all later media | written for this build from what is visible in each item |
 
 Nothing personal was invented beyond the facts above: no new names, no new places, no new events.

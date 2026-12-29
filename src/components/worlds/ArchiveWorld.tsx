@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { MEDIA_ASSIGNMENT, photo, type MediaItem } from '../../data/media';
+import { useState } from 'react';
+import { ARCHIVE_ROOMS, MEDIA_ASSIGNMENT, media, mediaLabel, type MediaItem } from '../../data/media';
 import { useInView } from '../../hooks/useInView';
 import { WorldFinish, WorldShell } from '../WorldShell';
 import MediaViewer from '../MediaViewer';
@@ -13,31 +13,49 @@ interface Props {
   onNext: (id: WorldId) => void;
 }
 
-function Plate({ item, index, onOpen }: { item: MediaItem; index: number; onOpen: () => void }) {
+const ITEMS = MEDIA_ASSIGNMENT.archive.map(media);
+/** Enough to walk through the rooms without forcing all eighteen. */
+const GOAL = 6;
+
+interface PlateProps {
+  item: MediaItem;
+  className?: string;
+  seen: boolean;
+  onOpen: () => void;
+}
+
+function Plate({ item, className = '', seen, onOpen }: PlateProps) {
+  const film = item.kind === 'film';
   const { ref, inView } = useInView<HTMLDivElement>(0.1);
   return (
-    <div ref={ref} className={`plate plate--${index + 1} ${inView ? 'is-in' : ''}`}>
+    <div ref={ref} className={`plate ${className} ${inView ? 'is-in' : ''}`}>
       <button
         type="button"
         className="plate__button"
         onClick={onOpen}
-        aria-label={`Open plate ${index + 1}: ${item.caption}`}
+        aria-label={`${film ? 'Play' : 'Open'} ${mediaLabel(item)}: ${item.caption}`}
       >
         <span className="plate__frame">
           <img
-            src={item.src}
+            src={item.poster ?? item.src}
+            width={item.width}
+            height={item.height}
             alt={item.alt}
             loading="lazy"
             decoding="async"
             style={{ backgroundImage: `url(${item.blur})`, backgroundSize: 'cover' }}
           />
-          <span className="plate__hover" aria-hidden="true">
-            View
-          </span>
+          {film ? (
+            <span className="film-play" aria-hidden="true" />
+          ) : (
+            <span className="plate__hover" aria-hidden="true">
+              View
+            </span>
+          )}
         </span>
       </button>
       <div className="plate__meta">
-        <span className="num">Plate {String(index + 1).padStart(2, '0')}</span>
+        <span className="num">{mediaLabel(item)}{seen ? ' · Seen' : ''}</span>
         <span className="plate__caption">{item.caption}</span>
       </div>
     </div>
@@ -45,62 +63,85 @@ function Plate({ item, index, onOpen }: { item: MediaItem; index: number; onOpen
 }
 
 export default function ArchiveWorld({ done, onSealWorld, onExit, onNext }: Props) {
-  const items = useMemo(() => MEDIA_ASSIGNMENT.archive.map(photo), []);
   const [viewed, setViewed] = useState<Set<string>>(new Set());
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const world = worldById('archive');
 
   const open = (index: number) => {
     setViewerIndex(index);
-    setViewed((prev) => new Set(prev).add(items[index].id));
+    setViewed((prev) => new Set(prev).add(ITEMS[index].id));
   };
 
-  const met = viewed.size === items.length;
+  const count = Math.min(viewed.size, GOAL);
+  const met = viewed.size >= GOAL;
+
+  const plate = (id: string, className?: string) => {
+    const index = ITEMS.findIndex((item) => item.id === id);
+    return (
+      <Plate
+        key={id}
+        item={ITEMS[index]}
+        className={className}
+        seen={viewed.has(id)}
+        onOpen={() => open(index)}
+      />
+    );
+  };
 
   return (
     <WorldShell
       world={world}
       onExit={onExit}
-      progressLabel={`${viewed.size} / ${items.length} plates`}
-      progressValue={viewed.size / items.length}
+      progressLabel={`${count} / ${GOAL} opened`}
+      progressValue={count / GOAL}
     >
       <section className="world-intro">
         <p className="eyebrow">World 02 · Archive</p>
-        <h1 className="world-title display">The Plates</h1>
+        <h1 className="world-title display">Plates and Films</h1>
         <p className="lede">
-          Every frame in this archive appears exactly once, in this world only. Open each plate to
-          complete the collection.
+          Three rooms of photographs and films. Each one appears here and nowhere else. Open any
+          six to complete the archive, and stay for the rest.
         </p>
         <div className="world-intro__meta">
-          <span>{items.length} photographs</span>
+          <span>{ITEMS.length - ARCHIVE_ROOMS.films.length} photographs</span>
           <span className="dot" aria-hidden="true" />
-          <span>No repeats, anywhere in the universe</span>
+          <span>{ARCHIVE_ROOMS.films.length} films with sound</span>
         </div>
       </section>
 
-      <div className="archive-grid">
-        {items.map((item, i) => (
-          <Plate key={item.id} item={item} index={i} onOpen={() => open(i)} />
-        ))}
-      </div>
+      <section aria-label="The first plates">
+        <div className="archive-grid">
+          {ARCHIVE_ROOMS.plates.map((id, i) => plate(id, `plate--${i + 1}`))}
+        </div>
+      </section>
 
-      <section className="archive-note">
-        <p className="eyebrow">Note</p>
-        <p className="body-copy">
-          These are the frames that survived from the first version of this page. The archive was
-          deliberately kept small: a photograph is worth more when it appears once.
-        </p>
+      <section className="archive-room">
+        <header className="archive-room__head">
+          <h2 className="display archive-room__title">The Golden Evening</h2>
+          <p className="body-copy">Ivory, flowers and gold. One evening, nine frames.</p>
+        </header>
+        <div className="evening-grid">
+          {ARCHIVE_ROOMS.evening.map((id, i) => plate(id, i === 0 ? 'plate--wide' : ''))}
+        </div>
+      </section>
+
+      <section className="archive-room">
+        <header className="archive-room__head">
+          <h2 className="display archive-room__title">Moving Plates</h2>
+          <p className="body-copy">Six short films. Tap one to play it with sound.</p>
+        </header>
+        <div className="film-grid">{ARCHIVE_ROOMS.films.map((id) => plate(id, 'plate--film'))}</div>
       </section>
 
       <WorldFinish
         world={world}
         met={met}
         done={done}
-        requirement="Open every plate to complete this world"
+        requirement="Open any six photographs or films to complete this world"
         summary={
           met
-            ? 'The whole archive has been seen. Seal this world to open the MATRIX.'
-            : 'Open each photograph in the full-screen viewer to complete World 02.'
+            ? 'The archive has been opened. Seal this world to open the MATRIX.'
+            : `${GOAL - count} more to open before World 02 can be sealed.`
         }
         onSeal={onSealWorld}
         onReturn={onExit}
@@ -109,13 +150,10 @@ export default function ArchiveWorld({ done, onSealWorld, onExit, onNext }: Prop
 
       {viewerIndex !== null && (
         <MediaViewer
-          items={items}
+          items={ITEMS}
           index={viewerIndex}
           onClose={() => setViewerIndex(null)}
-          onIndex={(i) => {
-            setViewerIndex(i);
-            setViewed((prev) => new Set(prev).add(items[i].id));
-          }}
+          onIndex={open}
         />
       )}
     </WorldShell>
